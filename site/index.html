@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dindin</title>
+<meta name="claude:search" content="Landing page for Dindin, a meal planning app for households. Visitors join the iPhone test through TestFlight or download the Android APK file. Popcorn yellow, purple and pastel, with Francis, a fluffy horned monster mascot who eats a trail of snacks as you scroll.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Plan your dinners, shop from one list and know what's in the pantry. Try Dindin on iPhone or Android.">
+<!-- Only for people who get the link. Delete this line to let Google list the page. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFE1A0">
+<meta property="og:title" content="Try Dindin">
+<meta property="og:description" content="The meal planner for people who already know what they like to cook. For iPhone and Android.">
+<meta property="og:image" content="https://dindin.malinwrites.com/img/share.jpg">
+<meta property="og:url" content="https://dindin.malinwrites.com/">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/figtree-800.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Figtree;font-weight:400;src:url(fonts/figtree-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;font-weight:600;src:url(fonts/figtree-600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;font-weight:800;src:url(fonts/figtree-800.woff2) format("woff2");font-display:swap}
+/* Popcorn from the app icon, purple from the app, pink and aqua from Francis' fur */
+:root{color-scheme:light;--popcorn:#FFE1A0;--purple:#5B32D6;--purple-dark:#4523A8;--pink:#F9D3E2;--aqua:#C3EEEA;--ink:#1B1830;--soft:#4B4860;--paper:#F7F6FA;--gutter:max(20px,calc((100vw - 1160px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--popcorn);color:var(--ink);font:400 17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol{margin:0}
+h1,h2{font-weight:800;letter-spacing:-.025em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(34px,4.3vw,54px)}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:22px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:3px}
+section{padding:88px var(--gutter)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 24px;border-radius:16px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:600;font-size:17px;line-height:1.2;text-decoration:none}
+.btn:hover{background:#fff6}
+.btn.main{background:var(--purple);border-color:var(--purple);color:#fff}
+.btn.main:hover{background:var(--purple-dark);border-color:var(--purple-dark)}
+.btn svg{flex:none}
+:focus-visible{outline:3px solid var(--purple);outline-offset:3px;border-radius:6px}
+.btn:focus-visible{border-radius:16px}
+@media(max-width:760px){section{padding-block:60px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:48px;align-items:center;padding-block:40px 24px}
+.hero p{margin-top:20px;max-width:32em;font-size:19px}
+.hero .get{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .francis{width:100%;max-width:640px;justify-self:end}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:24px 8px}.hero .francis{order:-1;justify-self:center;max-width:min(100%,430px)}.hero .btn{width:100%}.hero p{margin-top:14px;font-size:18px}.hero .get{margin-top:22px}}
+</style>
+<main>
+<section class="hero">
+  <div>
+    <h1>The meal planner for people who already know what they like to cook</h1>
+    <p>Dindin keeps your own recipes, plans them into the week with everyone at home, and writes the shopping list. It's still being tested, and you can try it now.</p>
+    <div class="get">
+      <a class="btn main" data-os="ios" href="#iphone">Get it for iPhone</a>
+      <a class="btn" data-os="android" href="#android">Get it for Android</a>
+    </div>
+  </div>
+  <img class="francis" src="img/francis-logo.webp" width="827" height="688" alt="Francis, a fluffy pastel monster with pink horns, grins behind the word Dindin. He has taken a bite out of the D." fetchpriority="high">
+</section>
+
+<style>
+.trail{position:relative;height:116px;margin-inline:var(--gutter);overflow:visible}
+.trail img{position:absolute;bottom:22px}
+.trail .food{width:46px;margin-left:-23px;transition:transform .18s,opacity .18s}
+.trail .food.gone{transform:scale(0);opacity:0}
+.trail .eater{width:92px;left:0;bottom:10px;z-index:1;will-change:transform}
+.trail .eater[hidden]{display:none}
+@media(max-width:760px){.trail{height:96px}.trail .food{width:36px;margin-left:-18px}.trail .eater{width:72px}.trail .food:nth-of-type(even){display:none}}
+</style>
+<!-- Francis eats his way along as you scroll -->
+<div class="trail" id="trail" aria-hidden="true"></div>
+
+<style>
+.app{background:var(--paper)}
+.app .intro{max-width:36em;margin-top:16px;color:var(--soft)}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:48px}
+.phones figure{margin:0;display:flex;flex-direction:column}
+.phones figcaption{order:-1;margin-bottom:24px}
+.phones figcaption p{margin-top:8px;color:var(--soft)}
+.phone{margin-top:auto;border:9px solid var(--ink);border-bottom:0;border-radius:44px 44px 0 0;overflow:hidden;aspect-ratio:10/14.5;background:var(--paper)}
+.phone img{width:100%}
+.app{padding-bottom:0}
+@media(max-width:760px){.phones{grid-template-columns:minmax(0,1fr);gap:52px;margin-top:36px}.phone{width:min(100%,310px);margin-inline:auto;aspect-ratio:10/13;border-bottom:9px solid var(--ink);border-radius:40px}.app{padding-bottom:60px}}
+</style>
+<section class="app">
+  <h2>Decide once, then just cook</h2>
+  <p class="intro">Fill the week from the dishes you make anyway. The rest follows from that.</p>
+  <div class="phones">
+    <figure>
+      <div class="phone"><img src="img/app-week.webp" width="640" height="1385" loading="lazy" alt="The Meals screen in Dindin with a dinner planned for each day of the week"></div>
+      <figcaption><h3>Plan the week</h3><p>Pick a dish for each day and tick who's eating. Portions follow along.</p></figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="img/app-shop.webp" width="640" height="1385" loading="lazy" alt="The shopping list in Dindin, sorted into produce, meat and fish, and dairy"></div>
+      <figcaption><h3>Shop from one list</h3><p>Sorted by aisle or by meal, with the amounts you need and the dish they're for.</p></figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="img/app-pantry.webp" width="640" height="1385" loading="lazy" alt="The pantry in Dindin, where each item is in stock, low or out"></div>
+      <figcaption><h3>Know what's at home</h3><p>In stock, low or out. That's all you keep track of, so it takes seconds.</p></figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.install{background:var(--pink);scroll-margin-top:0}
+.look{display:grid;grid-template-columns:128px minmax(0,1fr) auto;gap:28px;align-items:center}
+.look .icon{width:128px;border-radius:29px}
+.look p{margin-top:12px;max-width:34em}
+.qr{display:none;width:132px;text-align:center;font-size:14px;line-height:1.35}
+.qr img{width:132px;margin-bottom:10px}
+@media(min-width:900px) and (hover:hover){.qr{display:block}}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 72px;margin-top:56px}
+.way{display:flex;flex-direction:column;scroll-margin-top:32px;border-top:3px solid var(--ink);padding-top:24px}
+.way h3{font-size:28px}
+.way ol{margin:18px 0 28px;padding-left:1.4em}
+.way li{padding-left:6px;margin-bottom:12px}
+.way li::marker{font-weight:800}
+.way .btn{align-self:flex-start;margin-top:auto}
+.way small{display:block;margin-top:14px;font-size:15px;min-height:3.1em}
+.heavy{display:grid;grid-template-columns:250px minmax(0,32em);gap:36px;align-items:center;margin-top:64px}
+.heavy img{width:250px}
+.heavy p{margin-top:10px}
+@media(max-width:760px){.look{grid-template-columns:84px minmax(0,1fr);gap:18px;align-items:start}.look .icon{width:84px;border-radius:19px}.ways{grid-template-columns:minmax(0,1fr);gap:52px;margin-top:40px}.way .btn{align-self:stretch}.way small{min-height:0}.heavy{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:52px}.heavy img{width:210px}}
+</style>
+<section class="install" id="install">
+  <div class="look">
+    <img class="icon" src="img/icon.webp" width="384" height="384" alt="The Dindin app icon: Francis' face on popcorn yellow">
+    <div>
+      <h2>Put Francis on your phone</h2>
+      <p>This is the icon to look for. Dindin isn't in the app stores yet, so installing takes a step or two more than usual.</p>
+    </div>
+    <div class="qr"><img src="img/qr.svg" width="132" height="132" alt="QR code for dindin.malinwrites.com">Scan to open this page on your phone</div>
+  </div>
+
+  <div class="ways">
+    <div class="way" id="iphone">
+      <h3>iPhone</h3>
+      <ol>
+        <li>Install <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a>, Apple's free app for trying apps early.</li>
+        <li>Tap the button below on your iPhone to join the test.</li>
+        <li>In TestFlight, tap Install next to Dindin.</li>
+      </ol>
+      <a class="btn main" href="https://testflight.apple.com/join/W2FNNjXX">Sign up for TestFlight</a>
+      <small>If TestFlight says it isn't accepting testers, Apple is still checking the app. Try again in a few days.</small>
+    </div>
+    <div class="way" id="android">
+      <h3>Android</h3>
+      <ol>
+        <li>Tap the button below on your Android phone.</li>
+        <li>Open the downloaded file. If Android asks, allow your browser to install apps.</li>
+        <li>If Google says it doesn't know the app, choose More details, then Install anyway.</li>
+      </ol>
+      <a class="btn main" href="https://github.com/malincodes/dindin-site/releases/latest/download/dindin.apk">Download the APK file</a>
+      <small>That warning shows for apps from outside the Play Store. The file is 113 MB and only works on Android.</small>
+    </div>
+  </div>
+
+  <div class="heavy">
+    <img src="img/francis-rice.webp" width="407" height="442" loading="lazy" alt="Francis struggles to carry a 100 kilo sack of rice">
+    <div>
+      <h3>You only carry it once</h3>
+      <p>After installing, most changes arrive by themselves when you open Dindin. For a bigger one, iPhones update through TestFlight, and on Android you download the new file here.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.know{background:var(--aqua);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:end;padding-bottom:0;padding-left:0}
+.know .table{width:min(100%,600px);align-self:end}
+.know .facts{padding-bottom:88px}
+.know dl{margin:28px 0 0}
+.know dt{font-weight:800;font-size:19px;margin-top:22px}
+.know dd{margin:4px 0 0;max-width:34em}
+footer{background:var(--ink);color:#fff;padding:32px var(--gutter);display:flex;flex-wrap:wrap;gap:4px 28px;font-size:16px}
+footer a,footer span{display:inline-flex;align-items:center;min-height:44px}
+footer span{margin-right:auto}
+footer :focus-visible{outline-color:var(--popcorn)}
+@media(max-width:860px){.know{grid-template-columns:minmax(0,1fr);gap:36px}.know .facts{order:-1;padding:0 0 0 20px}.know .table{width:min(92%,440px)}footer span{width:100%}}
+</style>
+<section class="know">
+  <img class="table" src="img/francis-eating.webp" width="443" height="451" loading="lazy" alt="Francis at a full dinner table, eating a burger, cake and spaghetti at the same time">
+  <div class="facts">
+    <h2>Before you dig in</h2>
+    <dl>
+      <dt>It's a test version</dt>
+      <dd>Some things will be unfinished or break. If something looks off, send a screenshot to <a href="mailto:dindin@malinwrites.com">dindin@malinwrites.com</a>.</dd>
+      <dt>Your household shares it</dt>
+      <dd>Everyone at home sees the same plan, list and pantry, on iPhone and Android together.</dd>
+      <dt>Your data stays yours</dt>
+      <dd>No ads, no tracking, nothing sold. You can download or delete everything in the app.</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>Dindin is made by Malin Inzinger</span>
+  <a href="https://dindin-api-lh2j.onrender.com/privacy">Privacy policy</a>
+  <a href="https://dindin-api-lh2j.onrender.com/terms">Terms</a>
+  <a href="https://malinwrites.com">malinwrites.com</a>
+</footer>
+
+<script>
+{
+  // On an Android phone, the Android button is the main one and comes first.
+  if (/Android/i.test(navigator.userAgent)) {
+    const get = document.querySelector('.get'), ways = document.querySelector('.ways');
+    const [ios, android] = get.children;
+    ios.classList.remove('main'); android.classList.add('main'); get.prepend(android);
+    ways.prepend(document.getElementById('android'));
+  }
+  // Snack trail
+  const trail = document.getElementById('trail');
+  const snacks = ['tomato', 'cheese', 'broccoli', 'donut', 'carrot', 'egg', 'strawberry', 'avocado', 'donut', 'tomato'];
+  const pic = (name, cls) => Object.assign(new Image(), { src: `img/${name}.webp`, className: cls, alt: '' });
+  const foods = snacks.map((s, i) => {
+    const el = pic(s, 'food');
+    el.style.left = `${14 + i * 9.2}%`;
+    trail.append(el);
+    return el;
+  });
+  const shut = pic('francis-closed', 'eater'), open = pic('francis-open', 'eater');
+  open.hidden = true;
+  trail.append(shut, open);
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const move = () => {
+    const box = trail.getBoundingClientRect(), top = box.top + scrollY;
+    const from = Math.max(0, top + box.height - innerHeight), to = Math.max(from + 200, top - 30);
+    const p = still.matches ? 0 : Math.min(1, Math.max(0, (scrollY - from) / (to - from)));
+    const w = shut.offsetWidth || open.offsetWidth, x = p * (box.width - w);
+    let hungry = false;
+    for (const f of foods) {
+      if (!f.offsetWidth) continue;
+      const gap = f.offsetLeft + f.offsetWidth / 2 - (x + w / 2);
+      f.classList.toggle('gone', gap < w * .12);
+      if (gap >= w * .12 && gap < w * .95) hungry = true;
+    }
+    open.hidden = !hungry; shut.hidden = hungry;
+    const t = `translateX(${x}px) rotate(${Math.sin(x / 26) * 5}deg)`;
+    open.style.transform = t; shut.style.transform = t;
+  };
+  let due = false;
+  const ask = () => { if (!due) { due = true; requestAnimationFrame(() => { due = false; move(); }); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  addEventListener('load', move);
+  move();
+}
+</script>
+</body>
+</html>
