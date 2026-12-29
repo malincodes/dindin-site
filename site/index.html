@@ -47,11 +47,19 @@ section{padding:88px var(--gutter)}
 <body>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:48px;align-items:center;padding-block:40px 24px}
+.top{display:flex;justify-content:flex-end;padding:20px var(--gutter) 0}
+.top .btn{min-height:48px;padding:10px 20px;font-size:16px}
+</style>
+<!-- The web app: its first page has both, and opens the app for someone who is logged in -->
+<header class="top"><a class="btn" href="https://app.dindin.malinwrites.com/">Log in / Register</a></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:48px;align-items:center;padding-block:16px 24px}
 .hero p{margin-top:20px;max-width:32em;font-size:19px}
 .hero .get{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .web{font-size:17px;margin-top:18px}
 .hero .francis{width:100%;max-width:640px;justify-self:end}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:24px 8px}.hero .francis{order:-1;justify-self:center;max-width:min(100%,430px)}.hero .btn{width:100%}.hero p{margin-top:14px;font-size:18px}.hero .get{margin-top:22px}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:24px 8px}.hero .francis{order:-1;justify-self:center;max-width:min(100%,430px)}.hero .btn{width:100%}.hero p{margin-top:14px;font-size:18px}.hero .web{font-size:16px}.hero .get{margin-top:22px}}
 </style>
 <main>
 <section class="hero">
@@ -62,6 +70,7 @@ section{padding:88px var(--gutter)}
       <a class="btn main" data-os="ios" href="#iphone">Get it for iPhone</a>
       <a class="btn" data-os="android" href="#android">Get it for Android</a>
     </div>
+    <p class="web">On a computer? <a href="https://app.dindin.malinwrites.com/">Use Dindin in your browser</a>, with the same account.</p>
   </div>
   <img class="francis" src="img/francis-logo.webp" width="827" height="688" alt="Francis, a fluffy pastel monster with pink horns, grins behind the word Dindin. He has taken a bite out of the D." fetchpriority="high">
 </section>
